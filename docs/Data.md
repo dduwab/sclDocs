@@ -63,7 +63,7 @@ List processing is done inside routines with these commands in this format:
   - ```var prevVal=data.MyList.prev```
 - **data.LISTNAME.select** returns a random value from the list
   - ```update var curId set=data.Ids.select```
-- **data.LISTNAME.select** returns a random value from the list, and will not retrieve that value again. Use “update data MyList renew” to reset the list and pluck it again.
+- **data.LISTNAME.pluck** returns a random value from the list, and will not retrieve that value again. Use “update data MyList renew” to reset the list and pluck it again.
    - ```var nextCard=data.CardDeck.pluck```
 - **data.LISTNAME.tofirst** move the pointer back to the first item in the list. When you move through a list using data..next, a pointer tracks where you are. To return to the start of the list, use tofirst
    - ```update data MyList tofirst```
