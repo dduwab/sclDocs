@@ -11,6 +11,8 @@ set
 End
 ```
 
+- **where source=getsavedata({string})** will retrieve the data from localstorage based on the key name given in {string}. This enables game state saving between plays. To initial store the data to local storage, see **savedata** below.
+
 ## Data Letter
 Letter can be pulled individual out of strings in cases where you want to treat each letter as a data value.
 ```
@@ -85,6 +87,17 @@ List processing is done inside routines with these commands in this format:
 - **set** will set a particular list item value. The value to change is specified by the position (1-based) that it appears in the list. The first item is number 1. 
    - ```update data MyList set 3=”new value”```
 
+## Saving List Data to Browser Storage
+In order to save the state of a game, you can store data to the browser's local storage and retrieve it between game plays.
+```
+create data from pairs as PairSource
+  where source=getsavedata("game data") // load from local storage
+end
+...
+create routine as SaveGame 
+	var s=savedata("game data",data.PairSource) // a quirk of SCL, the call must be assigned to properly function, thus "var s"
+end
+```
 
 ## Getting List Information
 Data also supports some information requests in the form data.LISTNAME.request
