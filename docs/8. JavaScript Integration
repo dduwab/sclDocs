@@ -1,0 +1,24 @@
+# JavaScript Integration #
+The web page or platform hosting SCL can communicate with the animation in a number of ways.
+
+## Call a Routine from JS ##
+```
+<script>
+  const animation = Animate.Run(src, canvas, "Start");
+  animation.Call("RoutineName", [ 7, "dog", 8, "cat");
+</script>
+```
+
+## Load a JavaScript variable value ##
+
+```
+<script>
+  const prevHS = 999;
+  Animate.Run(src, canvas, "Start");
+</script>
+
+// in SCL code:
+var myJSvalue=jsvar(prevHS) // do not quote the var name
+log(myJSvalue)
+```
+
