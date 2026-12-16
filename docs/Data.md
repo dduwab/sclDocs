@@ -95,7 +95,7 @@ create data from pairs as PairSource
 end
 ...
 create routine as SaveGame 
-	var s=savedata("game data",data.PairSource) // a quirk of SCL, the call must be assigned to properly function, thus "var s"
+	var s=savedata("game data",data.PairSource.json) // a quirk of SCL, the call must be assigned to properly function, thus "var s"
 end
 ```
 
