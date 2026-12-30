@@ -50,6 +50,8 @@ create routine as Start
   log(data.MyPairs.y)
   update data MyPairs set y=444
   log(data.MyPairs.y)
+  var data.MyPairs.y=999
+  log(data.MyPairs.y)
 end
 ```
 
