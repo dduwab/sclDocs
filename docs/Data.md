@@ -151,6 +151,29 @@ end
 
 **IMPORTANT**: It is vital that you call data.MyList.next inside the routine else your animation will call the same routine forever using the same value from the data object.
 
+### Repeat with Skips
+Your data may be structured in blocks, where each line is a data row. In this case, you can call **repeat** with a number to indicate when the next data row begins.
+```
+create data from list as Pets
+set
+  Dog Gray 4
+  Cat Black 3
+  Bird Yellow 15
+end
+create routine as Start
+  run routine Describe where repeat=data.Pets.3
+end
+create routine as Describe
+  log("My "+data.Pets.next+" is "+data.Pets.next+" and "+data.Pets.next+" years old.")
+end
+/* OUTPUT to console:
+My Dog is Gray and 4 years old.
+My Cat is Black and 3 years old.
+My Bird is Yellow and 15 years old.
+*/
+```
+
+
 ### Data as Parameter
 The second method to pass data to routines is to pass the data object as a parameter. For example:
 
